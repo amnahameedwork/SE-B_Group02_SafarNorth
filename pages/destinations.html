@@ -10,7 +10,7 @@
   <title>Destinations | Safar North</title>
   <!-- Fonts: Poppins for English, Noto Nastaliq Urdu for the logo -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@700&family=Poppins:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="../css/style.css">
   <style>
     /* Student 1: Destinations search bar styles (matches shared theme) */
     .search-box {
@@ -168,13 +168,13 @@
   <!-- ===== SHARED HEADER (same on all 12 pages) ===== -->
   <header class="header">
     <div class="container header-inner">
-      <a href="index.html" class="logo" aria-label="Safar North home">
+      <a href="../index.html" class="logo" aria-label="Safar North home">
         <span class="logo-urdu" lang="ur" dir="rtl">سفر</span>
         <span class="logo-en">North</span>
       </a>
       <button type="button" class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
       <nav class="nav" id="nav-links" aria-label="Main navigation">
-        <a href="index.html">Home</a>
+        <a href="../index.html">Home</a>
         <a href="about.html">About</a>
         <a href="destinations.html" class="active" aria-current="page">Destinations</a>
         <a href="packages.html">Packages</a>
@@ -187,7 +187,7 @@
   </header>
 
   <main>
-    <section class="banner" style="background-image: url('images/Pasu_cones.jpg')">
+    <section class="banner" style="background-image: url('../images/Pasu_cones.jpg')">
       <h1>Destinations</h1>
       <p>Choose a place to start planning your trip</p>
       <p class="photo-credit">Photo: Passu Cones, Hunza Valley (Wikimedia Commons — see ASSETS.md)</p>
@@ -283,7 +283,7 @@
       </div>
       <div>
         <h4>1. Discover</h4>
-        <a href="index.html">Home</a>
+        <a href="../index.html">Home</a>
         <a href="about.html">About Safar North</a>
         <a href="destinations.html">Destinations</a>
       </div>
@@ -309,7 +309,7 @@
     <p class="copyright">© 2026 Safar North · CL-1000 ICT class project · Photos from Wikimedia Commons (see ASSETS.md)</p>
   </footer>
 
-  <script src="js/script.js"></script>
+  <script src="../js/script.js"></script>
   <script>
     // ----- Student 1: destination data, dynamic cards, and real-time search -----
     const destinations = [
@@ -320,7 +320,7 @@
         price: 38000,
         description: "A valley on the Karakoram Highway, known for Baltit and Altit forts, Attabad Lake and views of Rakaposhi (7,788 m).",
         keywords: "karakoram highway baltit altit attabad lake rakaposhi passu",
-        image: "images/Hunza_Valley.jpg",
+        image: "../images/Hunza_Valley.jpg",
         alt: "Hunza Valley seen from Eagle's Nest viewpoint",
         credit: "Photo: Hunza Valley (Wikimedia Commons — see ASSETS.md)"
       },
@@ -331,7 +331,7 @@
         price: 41000,
         description: "The main town of Baltistan and the gateway to K2 treks, with the Kachura lakes and the Deosai Plains nearby.",
         keywords: "baltistan k2 kachura lake shangrila deosai plains katpana desert",
-        image: "images/Skardu.jpg",
+        image: "../images/Skardu.jpg",
         alt: "Lower Kachura (Shangrila) Lake near Skardu",
         credit: "Photo: Skardu (Wikimedia Commons — see ASSETS.md)"
       },
@@ -342,7 +342,7 @@
         price: 32000,
         description: "A summer valley along the Kunhar River, famous for Lake Saiful Muluk and the road to Babusar Top.",
         keywords: "kunhar river saiful muluk lake babusar top mansehra kpk summer",
-        image: "images/Naran_Kaghan.jpg",
+        image: "../images/Naran_Kaghan.jpg",
         alt: "Saiful Muluk Lake near Naran, Kaghan Valley",
         credit: "Photo: Naran Kaghan (Wikimedia Commons — see ASSETS.md)"
       }
@@ -364,7 +364,7 @@
       img.alt = place.alt;
       img.onerror = function () {
         this.onerror = null;
-        this.src = "images/placeholder.svg";
+        this.src = "../images/placeholder.svg";
       };
 
       const body = document.createElement("div");
