@@ -270,7 +270,7 @@ Booking (Student 2) leads here. The stay is saved into the same `trip` object (`
 
 **Stay cost** = price per night × nights. The nights come from the package (Basic 3, Comfort 5, Adventure 6). If no package is chosen yet, the page uses 3 nights.
 
-**Add to Cart** looks through the cart with a `for` loop. If the item is already there, its `qty` goes up by 1. If not, it is added with `push`. **Remove** uses `cart.splice(index, 1)`. If a quantity is not a whole number from 1 to 10, `changeQty()` shows a red error and puts the old number back. Every change is saved with `saveData("cart", cart)` and the table is drawn again by `showCart()`.
+**Add to Cart** looks through the cart with a `for` loop. If the item is already there, its `qty` goes up by 1. If not, it is added with `push`. **Remove** uses `cart.splice(index, 1)`. **Clear Cart** saves an empty list with `saveData("cart", [])`, and the button is hidden when the cart is already empty. If a quantity is not a whole number from 1 to 10, `changeQty()` shows a red error and puts the old number back. Every change is saved with `saveData("cart", cart)` and the table is drawn again by `showCart()`.
 
 The photos on the Stays page show the **area** (Karimabad, Kachura Lake, Saiful Muluk), not the actual property, and each card is labelled "Area photo". The stay names are sample businesses.
 
@@ -779,6 +779,7 @@ Each block is the complete file, exactly as it is in the website folder.
         <div class="actions">
           <a href="camping-shop.html" class="btn btn-outline">← Add More Gear</a>
           <a href="booking.html" class="btn btn-outline">Back to Planning</a>
+          <button class="btn btn-outline" id="clear-btn" onclick="clearCart()">Clear Cart</button>
           <a href="customer-info.html" class="btn">Continue to Your Details →</a>
         </div>
       </div>
@@ -846,6 +847,13 @@ Each block is the complete file, exactly as it is in the website folder.
         rows = "<tr><td colspan='5' class='center'>Your cart is empty. <a href='camping-shop.html'>Add camping gear</a></td></tr>";
       }
 
+      // Show the Clear Cart button only when there is something to clear
+      if (cart.length == 0) {
+        document.getElementById("clear-btn").style.display = "none";
+      } else {
+        document.getElementById("clear-btn").style.display = "";
+      }
+
       document.getElementById("cart-rows").innerHTML = rows;
       document.getElementById("cart-subtotal").innerText = pkr(cartTotal());   // cartTotal() is in script.js
       updateCartCount();
@@ -874,6 +882,13 @@ Each block is the complete file, exactly as it is in the website folder.
       cart.splice(index, 1);                 // remove 1 item at this position
       document.getElementById("cart-error").innerText = "";
       saveData("cart", cart);
+      showCart();
+    }
+
+    // Empty the whole cart in one click
+    function clearCart() {
+      saveData("cart", []);                  // save an empty list
+      document.getElementById("cart-error").innerText = "";
       showCart();
     }
 
