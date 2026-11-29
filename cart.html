@@ -63,6 +63,7 @@
         <div class="actions">
           <a href="camping-shop.html" class="btn btn-outline">← Add More Gear</a>
           <a href="booking.html" class="btn btn-outline">Back to Planning</a>
+          <button class="btn btn-outline" id="clear-btn" onclick="clearCart()">Clear Cart</button>
           <a href="customer-info.html" class="btn">Continue to Your Details →</a>
         </div>
       </div>
@@ -130,6 +131,13 @@
         rows = "<tr><td colspan='5' class='center'>Your cart is empty. <a href='camping-shop.html'>Add camping gear</a></td></tr>";
       }
 
+      // Show the Clear Cart button only when there is something to clear
+      if (cart.length == 0) {
+        document.getElementById("clear-btn").style.display = "none";
+      } else {
+        document.getElementById("clear-btn").style.display = "";
+      }
+
       document.getElementById("cart-rows").innerHTML = rows;
       document.getElementById("cart-subtotal").innerText = pkr(cartTotal());   // cartTotal() is in script.js
       updateCartCount();
@@ -158,6 +166,13 @@
       cart.splice(index, 1);                 // remove 1 item at this position
       document.getElementById("cart-error").innerText = "";
       saveData("cart", cart);
+      showCart();
+    }
+
+    // Empty the whole cart in one click
+    function clearCart() {
+      saveData("cart", []);                  // save an empty list
+      document.getElementById("cart-error").innerText = "";
       showCart();
     }
 
