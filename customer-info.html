@@ -131,19 +131,21 @@
       let error = document.getElementById("details-error");
       error.innerText = "";
 
-      if (name.length < 3) {
-        error.innerText = "Please enter your full name.";
-        return;
-      }
-      if (email.includes("..") || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-        error.innerText = "Please enter a valid email, like ali@example.com";
-        return;
-      }
-      // Pakistani mobile: strictly 11 digits starting with 03 (no spaces, dashes, or letters)
-      if (!/^03\d{9}$/.test(phone)) {
-        error.innerText = "Mobile number must be exactly 11 digits starting with 03 (digits only).";
-        return;
-      }
+   if (name.length < 3) {
+  error.innerText = "Please enter your full name.";
+  document.getElementById("name").focus();
+  return;
+}
+if (email.includes("..") || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+  error.innerText = "Please enter a valid email, like ali@example.com";
+  document.getElementById("email").focus();
+  return;
+}
+if (!/^03\d{9}$/.test(phone)) {
+  error.innerText = "Mobile number must be exactly 11 digits starting with 03 (digits only).";
+  document.getElementById("phone").focus();
+  return;
+}
 
       saveData("customer", { name: name, email: email, phone: phone });
       window.location.href = "checkout.html";
