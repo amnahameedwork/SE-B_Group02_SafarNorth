@@ -1,0 +1,35 @@
+# Recovered project-specific PowerShell commands
+# Source: ConsoleHost_history.txt, previously inspected lines 53-82.
+# Dates inferred from project workflow; individual command timestamps and outputs unavailable.
+# Commands preserved verbatim; no output reconstructed.
+
+cd "C:\Users\talha\Documents\GitHub\SE-B_Group02_SafarNorth"
+git status
+git branch --show-current
+git pull --ff-only origin i263055
+git status
+git fetch origin
+git log --oneline --left-right --count i263055...origin/main
+git branch backup-i263055-28nov
+git merge origin/main
+git checkout --theirs README.md
+git add README.md
+git status
+git commit -m "Merge latest main into Student 1 branch"
+git status
+git log -1 --oneline
+New-Item -ItemType Directory -Force -Path "students\student-1"
+Get-Content "students\student-3\prototype-and-code.md" -TotalCount 70
+Get-ChildItem "students" -Recurse -File | Select-Object FullName
+Get-ChildItem students\student-1
+git status
+git add students/student-1/prototype-and-code.md
+git diff --cached --stat
+git commit -m "Add Student 1 prototype and code writeup"
+git push origin i263055
+git status
+cd "C:\Users\talha\Documents\GitHub\SE-B_Group02_SafarNorth"
+git status
+git fetch origin
+git merge --ff-only origin/main
+git status
