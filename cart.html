@@ -121,8 +121,8 @@
           "<tr>" +
           "<td>" + cart[i].name + "</td>" +
           "<td>" + pkr(cart[i].price) + "</td>" +
-          "<td><input type='number' min='1' max='10' value='" + cart[i].qty + "' onchange='changeQty(" + i + ", this.value)'></td>" +
-          "<td><b>" + pkr(cart[i].price * cart[i].qty) + "</b></td>" +
+          "<td><input type='number' min='1' max='10' value='" + cart[i].qty + "' oninput='previewQty(" + i + ", this.value)' onchange='changeQty(" + i + ", this.value)'></td>" +
+          "<td><b id='row-total-" + i + "'>" + pkr(cart[i].price * cart[i].qty) + "</b></td>" +
           "<td><button class='btn btn-small btn-outline' onclick='removeItem(" + i + ")'>Remove</button></td>" +
           "</tr>";
       }
@@ -141,6 +141,22 @@
       document.getElementById("cart-rows").innerHTML = rows;
       document.getElementById("cart-subtotal").innerText = pkr(cartTotal());   // cartTotal() is in script.js
       updateCartCount();
+    }
+
+    // Show the new totals while the user is still typing (nothing is saved until they finish)
+    function previewQty(index, newQty) {
+      let cart = getData("cart", []);
+      let qty = Number(newQty);
+      if (newQty == "" || qty < 1 || qty > 10 || qty != Math.floor(qty)) {
+        return;                              // not a valid number yet, so leave the totals alone
+      }
+      cart[index].qty = qty;                 // change our copy only, do not save it
+      let total = 0;
+      for (let i = 0; i < cart.length; i++) {
+        total = total + cart[i].price * cart[i].qty;
+      }
+      document.getElementById("row-total-" + index).innerText = pkr(cart[index].price * qty);
+      document.getElementById("cart-subtotal").innerText = pkr(total);
     }
 
     // Change how many of one item (must be a whole number from 1 to 10)
