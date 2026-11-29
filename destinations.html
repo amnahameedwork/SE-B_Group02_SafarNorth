@@ -135,6 +135,9 @@
       border-top: 1px dashed var(--line);
       padding-top: 8px;
     }
+    .estimator-result-actions {
+      margin-top: 12px;
+    }
     .estimator-error {
       color: #b03a2e;
       font-size: 13px;
@@ -151,6 +154,10 @@
         align-items: stretch;
       }
       .estimator-actions .btn {
+        text-align: center;
+      }
+      .estimator-result-actions .btn {
+        width: 100%;
         text-align: center;
       }
     }
@@ -256,6 +263,9 @@
             <p class="result-disclaimer">
               This is a rough starting estimate (destination "From" price × travellers). Actual costs depend on your package, departure city, stay and gear choices. Use <a href="booking.html">Plan a Trip</a> for a full breakdown.
             </p>
+            <div class="estimator-result-actions">
+              <button type="button" class="btn" id="est-plan-btn" onclick="planEstimatedTrip()">Plan this trip</button>
+            </div>
           </div>
         </section>
       </div>
@@ -476,11 +486,14 @@
     const estBreakEl  = document.getElementById("est-breakdown");
     const estPerRow   = document.getElementById("est-per-person-row");
     const estPerEl    = document.getElementById("est-per-person");
+    var lastEstimatedDest = "";
 
     // Show per-person starting price when destination changes
     function estimatorDestinationChanged() {
       var dest = estDestEl.value;
       estErrorEl.textContent = "";
+      estResultEl.hidden = true;
+      lastEstimatedDest = "";
       if (dest && estimatorPrices[dest]) {
         estPerEl.textContent = pkr(estimatorPrices[dest]) + " / person";
         estPerRow.hidden = false;
@@ -545,8 +558,21 @@
         pkr(pricePerPerson) + " × " + travellers +
         (travellers === 1 ? " traveller" : " travellers");
       estResultEl.hidden = false;
+      lastEstimatedDest = dest;
 
       saveEstimatorPrefs();
+    }
+
+    // Transfer valid estimated destination to the shared trip object and open booking.html
+    function planEstimatedTrip() {
+      if (estResultEl.hidden || !lastEstimatedDest || !estimatorPrices[lastEstimatedDest]) {
+        estErrorEl.textContent = "Please calculate a valid estimate first.";
+        return;
+      }
+      var trip = getData("trip", {});
+      trip.destination = lastEstimatedDest;
+      saveData("trip", trip);
+      window.location.href = "booking.html";
     }
 
     // Reset the estimator to its initial blank state
@@ -555,6 +581,7 @@
       estTravEl.value = "";
       estErrorEl.textContent = "";
       estResultEl.hidden = true;
+      lastEstimatedDest = "";
       estPerRow.hidden = true;
       estPerEl.textContent = "";
       localStorage.removeItem(EST_KEY);
@@ -581,8 +608,12 @@
       }
     })();
 
-    // Save traveller count whenever the user changes the field
-    estTravEl.addEventListener("change", saveEstimatorPrefs);
+    // Hide outdated result and save traveller count when the user edits the field
+    estTravEl.addEventListener("input", function () {
+      estResultEl.hidden = true;
+      lastEstimatedDest = "";
+      saveEstimatorPrefs();
+    });
   </script>
 
 </body>

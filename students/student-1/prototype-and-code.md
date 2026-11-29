@@ -316,6 +316,13 @@ traveller preferences in the browser's `localStorage` under a separate
 `estimator` key, so it does not overwrite the booking, trip or cart
 data.
 
+When a valid estimate is displayed, a **Plan this trip** button appears
+inside the result box. Clicking it saves the estimated destination to
+`trip.destination` in `localStorage` and redirects to `booking.html`. If
+the user edits the destination or traveller count after calculating, the
+result box hides immediately so outdated selections cannot be
+transferred.
+
 The code is kept straightforward using basic HTML, CSS, JavaScript
 variables, conditions, functions, arrays and event handlers.
 
