@@ -153,12 +153,11 @@
           '<div class="line"><span>Stay (' + Number(booking.nights || 0) + ' nights)</span><span>' + pkr(stayCost) + '</span></div>' +
           '<div class="line"><span>Camping gear</span><span>' + pkr(gearCost) + '</span></div>' +
           '<div class="line total"><span>Estimated total</span><span>' + pkr(totalCost) + '</span></div>' +
-        '</div>' +
-        '<p class="note">This is a sample confirmation for a class project. It is not a real reservation and no payment has been made.</p>' +
         '<div class="actions" style="justify-content:center">' +
-          '<a href="index.html" class="btn">Return to Home</a>' +
-          '<button class="btn btn-outline" onclick="startOver()">Plan a New Trip</button>' +
-        '</div>';
+  '<a href="index.html" class="btn">Return to Home</a>' +
+  '<button class="btn btn-outline" onclick="startOver()">Plan a New Trip</button>' +
+  '<button class="btn btn-outline" onclick="window.print()">Print Confirmation</button>' +
+'</div>';
     }
   </script>
 </body>
