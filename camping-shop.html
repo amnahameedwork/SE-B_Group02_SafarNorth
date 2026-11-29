@@ -49,6 +49,11 @@
 
         <p class="success" id="cart-message" style="display:none"></p>
 
+        <!-- Running total: stays in view and updates every time something is added -->
+        <div class="line total" style="position: sticky; top: 76px; z-index: 5; background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 12px 0 18px;">
+          <span id="running-label">Gear total so far (0 items)</span><span id="running-amount">PKR 0</span>
+        </div>
+
         <div class="grid-3">
           <article class="card">
             <img src="images/gear-tent.svg" alt="Illustration of a dome camping tent" onerror="this.onerror=null; this.src='images/placeholder.svg';">
@@ -184,11 +189,25 @@
 
       saveData("cart", cart);
       updateCartCount();                     // from script.js
+      showRunningTotal();
 
       let message = document.getElementById("cart-message");
       message.style.display = "block";
       message.innerHTML = "✓ <b>" + name + "</b> added to your cart. <a href=\"cart.html\">View cart</a>";
     }
+
+    // Show the number of items and the gear total next to the products
+    function showRunningTotal() {
+      let cart = getData("cart", []);
+      let count = 0;
+      for (let i = 0; i < cart.length; i++) {
+        count = count + cart[i].qty;
+      }
+      document.getElementById("running-label").innerText = "Gear total so far (" + count + " items)";
+      document.getElementById("running-amount").innerText = pkr(cartTotal());   // cartTotal() is in script.js
+    }
+
+    showRunningTotal();
   </script>
 </body>
 </html>
