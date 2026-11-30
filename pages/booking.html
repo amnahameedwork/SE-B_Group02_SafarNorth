@@ -186,9 +186,25 @@
     }
     if (savedTrip.travellers) {
       document.getElementById("travellers").value = savedTrip.travellers;
+      if (Number(savedTrip.travellers) > 20) {
+        document.getElementById("form-error").textContent = "Number of travellers must be between 1 and 20 for online bookings. For larger groups up to 50, please contact us.";
+      }
     }
     if (savedTrip.package && packages[savedTrip.package]) {
       document.getElementById("package").value = savedTrip.package;
+    }
+
+    // Invalidate cost fields in saved trip to prevent stale checkout authorization
+    function invalidateSavedTripCosts() {
+      let trip = getData("trip", {});
+      delete trip.tripCost;
+      delete trip.tripTotal;
+      delete trip.total;
+      delete trip.perPerson;
+      delete trip.localCost;
+      delete trip.packagePrice;
+      delete trip.cityFare;
+      saveData("trip", trip);
     }
 
     // Hide the cost breakdown whenever the user changes any field (fix stale total)
@@ -196,6 +212,7 @@
       document.getElementById("cost-breakdown").style.display = "none";
       document.getElementById("cost-placeholder").style.display = "";
       document.getElementById("form-error").textContent = "";
+      invalidateSavedTripCosts();
     }
     document.getElementById("destination").addEventListener("change", hideCostBreakdown);
     document.getElementById("city").addEventListener("change", hideCostBreakdown);
@@ -207,7 +224,7 @@
       let dest = document.getElementById("destination").value;
       let city = document.getElementById("city").value;
       let date = document.getElementById("date").value;
-      let travellers = parseInt(document.getElementById("travellers").value, 10);
+      let rawTravellers = document.getElementById("travellers").value.trim();
       let pkg = document.getElementById("package").value;
       let errorEl = document.getElementById("form-error");
 
@@ -233,8 +250,21 @@
         errorEl.textContent = "Travel date must be a future date (at least tomorrow).";
         return;
       }
-      if (isNaN(travellers) || travellers < 1 || travellers > 20) {
-        errorEl.textContent = "Number of travellers must be between 1 and 20.";
+      if (rawTravellers === "" || rawTravellers.indexOf(".") !== -1) {
+        errorEl.textContent = "Travellers must be a whole number (no decimals).";
+        return;
+      }
+      let travellers = Number(rawTravellers);
+      if (isNaN(travellers) || !Number.isInteger(travellers)) {
+        errorEl.textContent = "Travellers must be a whole number (no decimals).";
+        return;
+      }
+      if (travellers < 1 || travellers > 20) {
+        if (travellers > 20 && travellers <= 50) {
+          errorEl.textContent = "Number of travellers must be between 1 and 20 for online bookings. For larger groups up to 50, please contact us.";
+        } else {
+          errorEl.textContent = "Number of travellers must be between 1 and 20.";
+        }
         return;
       }
       if (!pkg || !packages[pkg]) {

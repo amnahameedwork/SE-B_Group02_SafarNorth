@@ -487,6 +487,7 @@
     const estPerRow   = document.getElementById("est-per-person-row");
     const estPerEl    = document.getElementById("est-per-person");
     var lastEstimatedDest = "";
+    var lastEstimatedTravellers = 0;
 
     // Show per-person starting price when destination changes
     function estimatorDestinationChanged() {
@@ -494,6 +495,7 @@
       estErrorEl.textContent = "";
       estResultEl.hidden = true;
       lastEstimatedDest = "";
+      lastEstimatedTravellers = 0;
       if (dest && estimatorPrices[dest]) {
         estPerEl.textContent = pkr(estimatorPrices[dest]) + " / person";
         estPerRow.hidden = false;
@@ -559,18 +561,27 @@
         (travellers === 1 ? " traveller" : " travellers");
       estResultEl.hidden = false;
       lastEstimatedDest = dest;
+      lastEstimatedTravellers = travellers;
 
       saveEstimatorPrefs();
     }
 
-    // Transfer valid estimated destination to the shared trip object and open booking.html
+    // Transfer valid estimated destination and travellers to the shared trip object and open booking.html
     function planEstimatedTrip() {
-      if (estResultEl.hidden || !lastEstimatedDest || !estimatorPrices[lastEstimatedDest]) {
+      if (estResultEl.hidden || !lastEstimatedDest || !estimatorPrices[lastEstimatedDest] || !lastEstimatedTravellers) {
         estErrorEl.textContent = "Please calculate a valid estimate first.";
         return;
       }
       var trip = getData("trip", {});
+      delete trip.tripCost;
+      delete trip.tripTotal;
+      delete trip.total;
+      delete trip.perPerson;
+      delete trip.localCost;
+      delete trip.packagePrice;
+      delete trip.cityFare;
       trip.destination = lastEstimatedDest;
+      trip.travellers = lastEstimatedTravellers;
       saveData("trip", trip);
       window.location.href = "booking.html";
     }
@@ -582,6 +593,7 @@
       estErrorEl.textContent = "";
       estResultEl.hidden = true;
       lastEstimatedDest = "";
+      lastEstimatedTravellers = 0;
       estPerRow.hidden = true;
       estPerEl.textContent = "";
       localStorage.removeItem(EST_KEY);
@@ -612,6 +624,7 @@
     estTravEl.addEventListener("input", function () {
       estResultEl.hidden = true;
       lastEstimatedDest = "";
+      lastEstimatedTravellers = 0;
       saveEstimatorPrefs();
     });
   </script>
