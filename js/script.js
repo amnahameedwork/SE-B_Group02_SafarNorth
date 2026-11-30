@@ -49,7 +49,11 @@ function getData(key, empty) {
   if (text == null) {
     return empty;
   }
-  return JSON.parse(text);
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    return empty;
+  }
 }
 
 // Turn 45000 into "PKR 45,000"
