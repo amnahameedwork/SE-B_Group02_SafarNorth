@@ -143,10 +143,10 @@
     // How many nights? It comes from the package chosen on the booking page.
     function getNights() {
       let trip = getData("trip", {});
-      if (trip.nights) {
-        return trip.nights;
+      if (trip.nights && Number(trip.nights) > 0) {
+        return Number(trip.nights);
       }
-      return 3;                              // no package yet: use 3 nights
+      return 0;                              // no package chosen yet
     }
 
     // Save the chosen stay and its price per night into the trip
@@ -185,8 +185,15 @@
       if (trip.stay.indexOf("Hotel") != -1) document.getElementById("card-hotel").classList.add("chosen");
       if (trip.stay.indexOf("Campsite") != -1) document.getElementById("card-camp").classList.add("chosen");
 
+      let nights = getNights();
+      if (nights == 0) {
+        document.getElementById("stay-result").innerHTML =
+          "Selected: <b>" + trip.stay + "</b> (" + pkr(trip.stayPrice) + " / night). Choose a package on the <a href=\"booking.html\">Plan a Trip</a> page to see the stay total.";
+        return;
+      }
+
       document.getElementById("stay-result").innerHTML =
-        "Selected: <b>" + trip.stay + "</b>: " + pkr(trip.stayPrice) + " × " + getNights() + " nights = <b>" + pkr(trip.stayPrice * getNights()) + "</b>";
+        "Selected: <b>" + trip.stay + "</b>: " + pkr(trip.stayPrice) + " × " + nights + " nights = <b>" + pkr(trip.stayPrice * nights) + "</b>";
     }
 
     showStay();

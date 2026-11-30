@@ -176,10 +176,16 @@
     function addToCart(name, price) {
       let cart = getData("cart", []);
       let found = false;
+      let message = document.getElementById("cart-message");
 
-      // If the item is already in the cart, add 1 to its quantity
+      // If the item is already in the cart, add 1 up to a maximum of 10
       for (let i = 0; i < cart.length; i++) {
         if (cart[i].name == name) {
+          if (cart[i].qty >= 10) {
+            message.style.display = "block";
+            message.innerHTML = "Maximum of 10 reached for <b>" + name + "</b>. <a href=\"cart.html\">View cart</a>";
+            return;
+          }
           cart[i].qty = cart[i].qty + 1;
           found = true;
         }
@@ -193,7 +199,6 @@
       updateCartCount();                     // from script.js
       showRunningTotal();
 
-      let message = document.getElementById("cart-message");
       message.style.display = "block";
       message.innerHTML = "✓ <b>" + name + "</b> added to your cart. <a href=\"cart.html\">View cart</a>";
     }

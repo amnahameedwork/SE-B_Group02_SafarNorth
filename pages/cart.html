@@ -111,6 +111,39 @@
   <script>
     // ----- Student 3: the cart page -----
 
+    // Fix any saved quantities that are below 1, above 10, or not whole numbers
+    function fixCartQuantities() {
+      let cart = getData("cart", []);
+      if (!Array.isArray(cart)) {
+        saveData("cart", []);
+        return;
+      }
+      let changed = false;
+
+      for (let i = 0; i < cart.length; i++) {
+        let qty = Number(cart[i].qty);
+        if (isNaN(qty)) {
+          qty = 1;
+        } else {
+          qty = Math.round(qty);
+          if (qty < 1) {
+            qty = 1;
+          }
+          if (qty > 10) {
+            qty = 10;
+          }
+        }
+        if (cart[i].qty !== qty) {
+          cart[i].qty = qty;
+          changed = true;
+        }
+      }
+
+      if (changed) {
+        saveData("cart", cart);
+      }
+    }
+
     // Draw the table from the saved cart
     function showCart() {
       let cart = getData("cart", []);
@@ -192,6 +225,7 @@
       showCart();
     }
 
+    fixCartQuantities();
     showCart();
   </script>
 </body>
