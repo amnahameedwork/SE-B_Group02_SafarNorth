@@ -8,6 +8,8 @@ Safar North is a 12-page demo website for a Northern Pakistan tour company. A vi
 
 - **Live website:** https://amnahameedwork.github.io/SE-B_Group02_SafarNorth/
 - **Google Form (user feedback):** https://docs.google.com/forms/d/e/1FAIpQLSeCBAgRwmE1dt0fvbUcILCT3y-AwqartnGrMBNlQwohWOaDLg/viewform
+- **Google Form responses (opens for the form owner, signed in with the NU account):** https://docs.google.com/forms/d/1JFB1QuCOG1RggypPjMcfQhc5MhS-eqirojydVXsdfe0/edit#responses
+- **Responses spreadsheet (shared with the four group members):** https://docs.google.com/spreadsheets/d/1RM_IPOVWIUl-OFP69STaFnCRqiPHY1dnCQewHStK8gY/edit
 - **Repository:** https://github.com/amnahameedwork/SE-B_Group02_SafarNorth
 
 ## Project Overview
