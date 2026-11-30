@@ -270,7 +270,7 @@ Booking (Student 2) leads here. The stay is saved into the same `trip` object (`
 
 **Stay cost** = price per night × nights. The nights come from the package (Basic 3, Comfort 5, Adventure 6). If no package is chosen yet, the page uses 3 nights.
 
-**Add to Cart** looks through the cart with a `for` loop. If the item is already there, its `qty` goes up by 1. If not, it is added with `push`. **Remove** uses `cart.splice(index, 1)`. **Clear Cart** saves an empty list with `saveData("cart", [])`, and the button is hidden when the cart is already empty. If a quantity is not a whole number from 1 to 10, `changeQty()` shows a red error and puts the old number back. Every change is saved with `saveData("cart", cart)` and the table is drawn again by `showCart()`.
+**Add to Cart** looks through the cart with a `for` loop. If the item is already there, its `qty` goes up by 1. If not, it is added with `push`. **Remove** uses `cart.splice(index, 1)`. **Clear Cart** saves an empty list with `saveData("cart", [])`, and the button is hidden when the cart is already empty. The Camping Gear page shows a running **Gear total so far** that updates on every Add to Cart and stays in view while scrolling. The cart also shows the new totals while a quantity is still being typed (`previewQty()`), so the user does not have to wait until the end to see the cost. If a quantity is not a whole number from 1 to 10, `changeQty()` shows a red error and puts the old number back. Every change is saved with `saveData("cart", cart)` and the table is drawn again by `showCart()`.
 
 The photos on the Stays page show the **area** (Karimabad, Kachura Lake, Saiful Muluk), not the actual property, and each card is labelled "Area photo". The stay names are sample businesses.
 
@@ -566,6 +566,11 @@ Each block is the complete file, exactly as it is in the website folder.
 
         <p class="success" id="cart-message" style="display:none"></p>
 
+        <!-- Running total: stays in view and updates every time something is added -->
+        <div class="line total" style="position: sticky; top: 76px; z-index: 5; background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 12px 0 18px;">
+          <span id="running-label">Gear total so far (0 items)</span><span id="running-amount">PKR 0</span>
+        </div>
+
         <div class="grid-3">
           <article class="card">
             <img src="images/gear-tent.svg" alt="Illustration of a dome camping tent" onerror="this.onerror=null; this.src='images/placeholder.svg';">
@@ -701,11 +706,25 @@ Each block is the complete file, exactly as it is in the website folder.
 
       saveData("cart", cart);
       updateCartCount();                     // from script.js
+      showRunningTotal();
 
       let message = document.getElementById("cart-message");
       message.style.display = "block";
       message.innerHTML = "✓ <b>" + name + "</b> added to your cart. <a href=\"cart.html\">View cart</a>";
     }
+
+    // Show the number of items and the gear total next to the products
+    function showRunningTotal() {
+      let cart = getData("cart", []);
+      let count = 0;
+      for (let i = 0; i < cart.length; i++) {
+        count = count + cart[i].qty;
+      }
+      document.getElementById("running-label").innerText = "Gear total so far (" + count + " items)";
+      document.getElementById("running-amount").innerText = pkr(cartTotal());   // cartTotal() is in script.js
+    }
+
+    showRunningTotal();
   </script>
 </body>
 </html>
@@ -837,8 +856,8 @@ Each block is the complete file, exactly as it is in the website folder.
           "<tr>" +
           "<td>" + cart[i].name + "</td>" +
           "<td>" + pkr(cart[i].price) + "</td>" +
-          "<td><input type='number' min='1' max='10' value='" + cart[i].qty + "' onchange='changeQty(" + i + ", this.value)'></td>" +
-          "<td><b>" + pkr(cart[i].price * cart[i].qty) + "</b></td>" +
+          "<td><input type='number' min='1' max='10' value='" + cart[i].qty + "' oninput='previewQty(" + i + ", this.value)' onchange='changeQty(" + i + ", this.value)'></td>" +
+          "<td><b id='row-total-" + i + "'>" + pkr(cart[i].price * cart[i].qty) + "</b></td>" +
           "<td><button class='btn btn-small btn-outline' onclick='removeItem(" + i + ")'>Remove</button></td>" +
           "</tr>";
       }
@@ -857,6 +876,22 @@ Each block is the complete file, exactly as it is in the website folder.
       document.getElementById("cart-rows").innerHTML = rows;
       document.getElementById("cart-subtotal").innerText = pkr(cartTotal());   // cartTotal() is in script.js
       updateCartCount();
+    }
+
+    // Show the new totals while the user is still typing (nothing is saved until they finish)
+    function previewQty(index, newQty) {
+      let cart = getData("cart", []);
+      let qty = Number(newQty);
+      if (newQty == "" || qty < 1 || qty > 10 || qty != Math.floor(qty)) {
+        return;                              // not a valid number yet, so leave the totals alone
+      }
+      cart[index].qty = qty;                 // change our copy only, do not save it
+      let total = 0;
+      for (let i = 0; i < cart.length; i++) {
+        total = total + cart[i].price * cart[i].qty;
+      }
+      document.getElementById("row-total-" + index).innerText = pkr(cart[index].price * qty);
+      document.getElementById("cart-subtotal").innerText = pkr(total);
     }
 
     // Change how many of one item (must be a whole number from 1 to 10)

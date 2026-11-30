@@ -89,7 +89,12 @@ function startOver() {
     localStorage.removeItem("cart");
     localStorage.removeItem("customer");
     localStorage.removeItem("booking");
-    window.location.href = "index.html";
+    // The home page is one folder above the other pages (they live in pages/)
+    if (window.location.pathname.indexOf("/pages/") != -1) {
+      window.location.href = "../index.html";
+    } else {
+      window.location.href = "index.html";
+    }
   }
 }
 

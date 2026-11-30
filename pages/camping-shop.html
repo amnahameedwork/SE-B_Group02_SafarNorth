@@ -10,20 +10,20 @@
   <title>Camping Gear | Safar North</title>
   <!-- Fonts: Poppins for English, Noto Nastaliq Urdu for the logo -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@700&family=Poppins:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 
   <!-- ===== SHARED HEADER (same on all 12 pages) ===== -->
   <header class="header">
     <div class="container header-inner">
-      <a href="index.html" class="logo" aria-label="Safar North home">
+      <a href="../index.html" class="logo" aria-label="Safar North home">
         <span class="logo-urdu" lang="ur" dir="rtl">سفر</span>
         <span class="logo-en">North</span>
       </a>
       <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
       <nav class="nav" id="nav-links">
-        <a href="index.html">Home</a>
+        <a href="../index.html">Home</a>
         <a href="about.html">About</a>
         <a href="destinations.html">Destinations</a>
         <a href="packages.html">Packages</a>
@@ -36,7 +36,7 @@
   </header>
 
   <main>
-    <section class="banner" style="background-image: url('images/Pasu_cones.jpg')">
+    <section class="banner" style="background-image: url('../images/Pasu_cones.jpg')">
       <h1>Camping Gear</h1>
       <p>Optional extras for your trip</p>
     </section>
@@ -49,9 +49,14 @@
 
         <p class="success" id="cart-message" style="display:none"></p>
 
+        <!-- Running total: stays in view and updates every time something is added -->
+        <div class="line total" style="position: sticky; top: 76px; z-index: 5; background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 12px 0 18px;">
+          <span id="running-label">Gear total so far (0 items)</span><span id="running-amount">PKR 0</span>
+        </div>
+
         <div class="grid-3">
           <article class="card">
-            <img src="images/gear-tent.svg" alt="Illustration of a dome camping tent" onerror="this.onerror=null; this.src='images/placeholder.svg';">
+            <img src="../images/gear-tent.svg" alt="Illustration of a dome camping tent" onerror="this.onerror=null; this.src='../images/placeholder.svg';">
             <div class="card-body">
               <h3>3-Person Tent</h3>
               <p>Waterproof dome tent. Sets up in about 10 minutes.</p>
@@ -60,7 +65,7 @@
             </div>
           </article>
           <article class="card">
-            <img src="images/gear-sleeping-bag.svg" alt="Illustration of a sleeping bag" onerror="this.onerror=null; this.src='images/placeholder.svg';">
+            <img src="../images/gear-sleeping-bag.svg" alt="Illustration of a sleeping bag" onerror="this.onerror=null; this.src='../images/placeholder.svg';">
             <div class="card-body">
               <h3>Sleeping Bag</h3>
               <p>Warm mummy-style bag for cold nights, rated to -5°C.</p>
@@ -69,7 +74,7 @@
             </div>
           </article>
           <article class="card">
-            <img src="images/gear-backpack.svg" alt="Illustration of a hiking backpack" onerror="this.onerror=null; this.src='images/placeholder.svg';">
+            <img src="../images/gear-backpack.svg" alt="Illustration of a hiking backpack" onerror="this.onerror=null; this.src='../images/placeholder.svg';">
             <div class="card-body">
               <h3>Hiking Backpack 50L</h3>
               <p>Padded straps and a rain cover for multi-day trips.</p>
@@ -78,7 +83,7 @@
             </div>
           </article>
           <article class="card">
-            <img src="images/gear-flashlight.svg" alt="Illustration of an LED flashlight" onerror="this.onerror=null; this.src='images/placeholder.svg';">
+            <img src="../images/gear-flashlight.svg" alt="Illustration of an LED flashlight" onerror="this.onerror=null; this.src='../images/placeholder.svg';">
             <div class="card-body">
               <h3>LED Flashlight</h3>
               <p>Rechargeable torch for campsites and night walks.</p>
@@ -87,7 +92,7 @@
             </div>
           </article>
           <article class="card">
-            <img src="images/gear-trekking-poles.svg" alt="Illustration of a pair of trekking poles" onerror="this.onerror=null; this.src='images/placeholder.svg';">
+            <img src="../images/gear-trekking-poles.svg" alt="Illustration of a pair of trekking poles" onerror="this.onerror=null; this.src='../images/placeholder.svg';">
             <div class="card-body">
               <h3>Trekking Poles (Pair)</h3>
               <p>Adjustable poles that protect your knees downhill.</p>
@@ -96,7 +101,7 @@
             </div>
           </article>
           <article class="card">
-            <img src="images/gear-water-bottle.svg" alt="Illustration of a steel water bottle" onerror="this.onerror=null; this.src='images/placeholder.svg';">
+            <img src="../images/gear-water-bottle.svg" alt="Illustration of a steel water bottle" onerror="this.onerror=null; this.src='../images/placeholder.svg';">
             <div class="card-body">
               <h3>Steel Water Bottle</h3>
               <p>1 litre bottle that keeps water hot or cold.</p>
@@ -105,6 +110,8 @@
             </div>
           </article>
         </div>
+
+        <p class="muted" style="font-size:13px; margin-top:12px">Product pictures on this page are AI-generated illustrations, not photos of real products.</p>
 
         <!-- Safety tips -->
         <div class="box" style="margin-top:28px">
@@ -135,7 +142,7 @@
       </div>
       <div>
         <h4>1. Discover</h4>
-        <a href="index.html">Home</a>
+        <a href="../index.html">Home</a>
         <a href="about.html">About Safar North</a>
         <a href="destinations.html">Destinations</a>
       </div>
@@ -161,7 +168,7 @@
     <p class="copyright">© 2026 Safar North · CL-1000 ICT class project · Photos from Wikimedia Commons (see ASSETS.md)</p>
   </footer>
 
-  <script src="js/script.js"></script>
+  <script src="../js/script.js"></script>
   <script>
     // ----- Student 3: add gear to the cart -----
     // The cart is a list like: [ { name: "Sleeping Bag", price: 6800, qty: 1 } ]
@@ -184,11 +191,25 @@
 
       saveData("cart", cart);
       updateCartCount();                     // from script.js
+      showRunningTotal();
 
       let message = document.getElementById("cart-message");
       message.style.display = "block";
       message.innerHTML = "✓ <b>" + name + "</b> added to your cart. <a href=\"cart.html\">View cart</a>";
     }
+
+    // Show the number of items and the gear total next to the products
+    function showRunningTotal() {
+      let cart = getData("cart", []);
+      let count = 0;
+      for (let i = 0; i < cart.length; i++) {
+        count = count + cart[i].qty;
+      }
+      document.getElementById("running-label").innerText = "Gear total so far (" + count + " items)";
+      document.getElementById("running-amount").innerText = pkr(cartTotal());   // cartTotal() is in script.js
+    }
+
+    showRunningTotal();
   </script>
 </body>
 </html>

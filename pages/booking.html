@@ -10,20 +10,20 @@
   <title>Plan a Trip | Safar North</title>
   <!-- Fonts: Poppins for English, Noto Nastaliq Urdu for the logo -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@700&family=Poppins:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 
   <!-- ===== SHARED HEADER (same on all 12 pages) ===== -->
   <header class="header">
     <div class="container header-inner">
-      <a href="index.html" class="logo" aria-label="Safar North home">
+      <a href="../index.html" class="logo" aria-label="Safar North home">
         <span class="logo-urdu" lang="ur" dir="rtl">سفر</span>
         <span class="logo-en">North</span>
       </a>
       <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
       <nav class="nav" id="nav-links">
-        <a href="index.html">Home</a>
+        <a href="../index.html">Home</a>
         <a href="about.html">About</a>
         <a href="destinations.html">Destinations</a>
         <a href="packages.html">Packages</a>
@@ -36,7 +36,7 @@
   </header>
 
   <main>
-    <section class="banner" style="background-image: url('images/Skardu.jpg')">
+    <section class="banner" style="background-image: url('../images/Skardu.jpg')">
       <h1>Plan a Trip</h1>
       <p>Fill in your trip and see the estimated cost</p>
     </section>
@@ -133,7 +133,7 @@
       </div>
       <div>
         <h4>1. Discover</h4>
-        <a href="index.html">Home</a>
+        <a href="../index.html">Home</a>
         <a href="about.html">About Safar North</a>
         <a href="destinations.html">Destinations</a>
       </div>
@@ -159,9 +159,19 @@
     <p class="copyright">© 2026 Safar North · CL-1000 ICT class project · Photos from Wikimedia Commons (see ASSETS.md)</p>
   </footer>
 
-  <script src="js/script.js"></script>
+  <script src="../js/script.js"></script>
   <script>
     // ----- Student 2: plan a trip and estimate cost -----
+
+    // Set the minimum selectable date to tomorrow (future-date validation at HTML level)
+    (function () {
+      let tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      let yyyy = tomorrow.getFullYear();
+      let mm = String(tomorrow.getMonth() + 1).padStart(2, "0");
+      let dd = String(tomorrow.getDate()).padStart(2, "0");
+      document.getElementById("date").min = yyyy + "-" + mm + "-" + dd;
+    })();
 
     // Pre-fill saved choices from earlier pages (destination-details, packages)
     let savedTrip = getData("trip", {});
@@ -180,6 +190,18 @@
     if (savedTrip.package && packages[savedTrip.package]) {
       document.getElementById("package").value = savedTrip.package;
     }
+
+    // Hide the cost breakdown whenever the user changes any field (fix stale total)
+    function hideCostBreakdown() {
+      document.getElementById("cost-breakdown").style.display = "none";
+      document.getElementById("cost-placeholder").style.display = "";
+      document.getElementById("form-error").textContent = "";
+    }
+    document.getElementById("destination").addEventListener("change", hideCostBreakdown);
+    document.getElementById("city").addEventListener("change", hideCostBreakdown);
+    document.getElementById("date").addEventListener("change", hideCostBreakdown);
+    document.getElementById("travellers").addEventListener("input", hideCostBreakdown);
+    document.getElementById("package").addEventListener("change", hideCostBreakdown);
 
     function calculateTrip() {
       let dest = document.getElementById("destination").value;
@@ -201,6 +223,14 @@
       }
       if (!date) {
         errorEl.textContent = "Please choose a travel date.";
+        return;
+      }
+      // Future-date validation: reject any date that is today or in the past
+      let selectedDate = new Date(date + "T00:00:00");
+      let today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (selectedDate <= today) {
+        errorEl.textContent = "Travel date must be a future date (at least tomorrow).";
         return;
       }
       if (isNaN(travellers) || travellers < 1 || travellers > 20) {
@@ -244,11 +274,18 @@
       trip.perPerson = perPerson;
       trip.tripTotal = total;
       trip.total = total;
+      trip.tripCost = total; // checkout.html reads this value
       saveData("trip", trip);
     }
 
     if (savedTrip.destination && savedTrip.city && savedTrip.date && savedTrip.travellers && savedTrip.package) {
-      calculateTrip();
+      // Only auto-calculate if the saved date is still in the future
+      let savedDate = new Date(savedTrip.date + "T00:00:00");
+      let today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (savedDate > today) {
+        calculateTrip();
+      }
     }
   </script>
 
